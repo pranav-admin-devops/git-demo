@@ -1,316 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Pranav Store</title>
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:Arial, sans-serif;
-    }
-
-    body{
-      background:#0f172a;
-      color:white;
-      overflow-x:hidden;
-    }
-
-    /* Animated Background */
-    body::before{
-      content:"";
-      position:fixed;
-      width:200%;
-      height:200%;
-      background:
-      radial-gradient(circle,#3b82f6 0%,transparent 20%),
-      radial-gradient(circle,#8b5cf6 0%,transparent 20%),
-      radial-gradient(circle,#06b6d4 0%,transparent 20%);
-      background-size:30% 30%;
-      animation:bgMove 15s linear infinite;
-      opacity:0.15;
-      z-index:-1;
-    }
-
-    @keyframes bgMove{
-      from{
-        transform:translate(0,0);
-      }
-      to{
-        transform:translate(-20%,-20%);
-      }
-    }
-
-    header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:20px 8%;
-      position:sticky;
-      top:0;
-      background:rgba(15,23,42,0.8);
-      backdrop-filter:blur(10px);
-      z-index:1000;
-    }
-
-    .logo{
-      font-size:2rem;
-      font-weight:bold;
-      color:#38bdf8;
-      animation:glow 2s infinite alternate;
-    }
-
-    @keyframes glow{
-      from{
-        text-shadow:0 0 10px #38bdf8;
-      }
-      to{
-        text-shadow:0 0 25px #38bdf8;
-      }
-    }
-
-    nav a{
-      text-decoration:none;
-      color:white;
-      margin-left:25px;
-      transition:0.3s;
-    }
-
-    nav a:hover{
-      color:#38bdf8;
-    }
-
-    /* HERO */
-    .hero{
-      min-height:100vh;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:0 8%;
-      flex-wrap:wrap;
-    }
-
-    .hero-text{
-      max-width:550px;
-      animation:fadeUp 1s ease;
-    }
-
-    .hero-text h1{
-      font-size:4rem;
-      margin-bottom:20px;
-      line-height:1.1;
-    }
-
-    .hero-text span{
-      color:#38bdf8;
-    }
-
-    .hero-text p{
-      color:#cbd5e1;
-      margin-bottom:30px;
-      line-height:1.7;
-    }
-
-    .btn{
-      padding:14px 35px;
-      border:none;
-      border-radius:40px;
-      background:linear-gradient(45deg,#3b82f6,#8b5cf6);
-      color:white;
-      font-size:1rem;
-      cursor:pointer;
-      transition:0.4s;
-      box-shadow:0 0 20px rgba(59,130,246,0.5);
-    }
-
-    .btn:hover{
-      transform:translateY(-5px) scale(1.05);
-      box-shadow:0 0 30px rgba(139,92,246,0.8);
-    }
-
-    .hero-image{
-      width:400px;
-      height:400px;
-      position:relative;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      animation:float 4s ease-in-out infinite;
-    }
-
-    .circle{
-      width:320px;
-      height:320px;
-      background:linear-gradient(45deg,#3b82f6,#8b5cf6);
-      border-radius:50%;
-      position:absolute;
-      box-shadow:0 0 50px rgba(59,130,246,0.5);
-    }
-
-    .card{
-      width:250px;
-      height:320px;
-      background:rgba(255,255,255,0.08);
-      border:1px solid rgba(255,255,255,0.1);
-      backdrop-filter:blur(10px);
-      border-radius:25px;
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      padding:20px;
-      transition:0.5s;
-    }
-
-    .card:hover{
-      transform:rotateY(10deg) rotateX(10deg);
-    }
-
-    .card img{
-      width:140px;
-      margin-bottom:20px;
-      animation:rotate 8s linear infinite;
-    }
-
-    .card h2{
-      margin-bottom:10px;
-    }
-
-    .price{
-      color:#38bdf8;
-      font-size:1.5rem;
-      font-weight:bold;
-    }
-
-    /* FEATURES */
-    .features{
-      padding:80px 8%;
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:25px;
-    }
-
-    .feature{
-      background:rgba(255,255,255,0.05);
-      padding:30px;
-      border-radius:20px;
-      transition:0.4s;
-      transform:translateY(50px);
-      opacity:0;
-    }
-
-    .feature.active{
-      transform:translateY(0);
-      opacity:1;
-    }
-
-    .feature:hover{
-      transform:translateY(-10px);
-      background:rgba(255,255,255,0.08);
-      box-shadow:0 0 20px rgba(59,130,246,0.3);
-    }
-
-    .feature h3{
-      color:#38bdf8;
-      margin-bottom:15px;
-    }
-
-    footer{
-      text-align:center;
-      padding:30px;
-      color:#94a3b8;
-      border-top:1px solid rgba(255,255,255,0.1);
-      margin-top:40px;
-    }
-
-    /* POPUP */
-    .popup{
-      position:fixed;
-      top:20px;
-      right:-400px;
-      background:#38bdf8;
-      color:white;
-      padding:15px 25px;
-      border-radius:10px;
-      transition:0.5s;
-      z-index:9999;
-      font-weight:bold;
-    }
-
-    .popup.show{
-      right:20px;
-    }
-
-    /* Animations */
-    @keyframes rotate{
-      from{
-        transform:rotateY(0deg);
-      }
-      to{
-        transform:rotateY(360deg);
-      }
-    }
-
-    @keyframes float{
-      0%,100%{
-        transform:translateY(0);
-      }
-      50%{
-        transform:translateY(-20px);
-      }
-    }
-
-    @keyframes fadeUp{
-      from{
-        opacity:0;
-        transform:translateY(50px);
-      }
-      to{
-        opacity:1;
-        transform:translateY(0);
-      }
-    }
-
-    /* Responsive */
-    @media(max-width:900px){
-
-      .hero{
-        flex-direction:column;
-        justify-content:center;
-        text-align:center;
-        padding-top:50px;
-      }
-
-      .hero-text h1{
-        font-size:3rem;
-      }
-
-      .hero-image{
-        margin-top:40px;
-      }
-
-      nav{
-        display:none;
-      }
-    }
-
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- Popup -->
   <div class="popup" id="popup">
-    Welcome to Pranav Store 🎉
+    Welcome to Pranav Store 💚
   </div>
 
-  <!-- HEADER -->
+  <!-- Header -->
   <header>
-    <div class="logo">Pranav Store</div>
+
+    <div class="logo">
+      Pranav Store
+    </div>
 
     <nav>
       <a href="#">Home</a>
@@ -318,22 +29,28 @@
       <a href="#">Products</a>
       <a href="#">Contact</a>
     </nav>
+
   </header>
 
-  <!-- HERO -->
+  <!-- Hero -->
   <section class="hero">
 
     <div class="hero-text">
-      <h1>Future Shopping at <span>Pranav Store</span></h1>
+
+      <h1>
+        Modern Shopping at
+        <span>Pranav Store</span>
+      </h1>
 
       <p>
-        Discover amazing products with smooth animations,
-        futuristic design and premium shopping experience.
+        Experience futuristic shopping with smooth animations,
+        premium products and an elegant green neon design.
       </p>
 
       <button class="btn" id="shopBtn">
         Shop Now
       </button>
+
     </div>
 
     <div class="hero-image">
@@ -341,110 +58,51 @@
       <div class="circle"></div>
 
       <div class="card">
+
         <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
 
-        <h2>Smart Headphones</h2>
+        <h2>Gaming Headphones</h2>
 
-        <div class="price">$199</div>
+        <div class="price">$299</div>
+
       </div>
 
     </div>
 
   </section>
 
-  <!-- FEATURES -->
+  <!-- Features -->
   <section class="features">
 
     <div class="feature">
-      <h3>Fast Delivery</h3>
-      <p>Quick shipping all around the world.</p>
-    </div>
-
-    <div class="feature">
       <h3>Premium Quality</h3>
-      <p>High quality products with modern design.</p>
+      <p>
+        Carefully selected high-quality products.
+      </p>
     </div>
 
     <div class="feature">
-      <h3>Secure Payment</h3>
-      <p>100% safe and secure payment gateway.</p>
+      <h3>Fast Delivery</h3>
+      <p>
+        Quick and secure shipping across the world.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>Secure Payments</h3>
+      <p>
+        Trusted payment system with full protection.
+      </p>
     </div>
 
   </section>
 
-  <!-- FOOTER -->
+  <!-- Footer -->
   <footer>
-    © 2026 Pranav Store | All Rights Reserved
+    © 2026 Pranav Store | Green Neon Edition
   </footer>
 
-  <!-- JAVASCRIPT -->
-  <script>
-
-    // Popup Welcome Message
-    const popup = document.getElementById("popup");
-
-    window.onload = () => {
-      setTimeout(() => {
-        popup.classList.add("show");
-      }, 500);
-
-      setTimeout(() => {
-        popup.classList.remove("show");
-      }, 3500);
-    };
-
-    // Shop Button Click Animation
-    const shopBtn = document.getElementById("shopBtn");
-
-    shopBtn.addEventListener("click", () => {
-
-      shopBtn.innerText = "Loading...";
-      shopBtn.style.transform = "scale(0.9)";
-
-      setTimeout(() => {
-        shopBtn.innerText = "Shop Now";
-        shopBtn.style.transform = "scale(1)";
-        alert("Welcome to Pranav Store 🛒");
-      }, 1200);
-
-    });
-
-    // Scroll Reveal Animation
-    const features = document.querySelectorAll(".feature");
-
-    function revealFeatures(){
-
-      features.forEach(feature => {
-
-        const windowHeight = window.innerHeight;
-        const revealTop = feature.getBoundingClientRect().top;
-
-        if(revealTop < windowHeight - 100){
-          feature.classList.add("active");
-        }
-
-      });
-
-    }
-
-    window.addEventListener("scroll", revealFeatures);
-
-    revealFeatures();
-
-    // Mouse Move 3D Effect
-    const card = document.querySelector(".card");
-
-    document.addEventListener("mousemove", (e) => {
-
-      let x = (window.innerWidth / 2 - e.pageX) / 25;
-      let y = (window.innerHeight / 2 - e.pageY) / 25;
-
-      card.style.transform =
-      `rotateY(${x}deg) rotateX(${-y}deg)`;
-
-    });
-
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
