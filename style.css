@@ -2,15 +2,15 @@
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:Arial, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 :root{
-  --bg-color:#071b11;
-  --primary-color:#00ff88;
-  --secondary-color:#00c853;
-  --text-color:#ffffff;
-  --card-color:rgba(255,255,255,0.06);
+  --bg-color:#0a0f1a;           /* Dark space-blue background */
+  --primary-color:#ff3d81;      /* Neon pink */
+  --secondary-color:#00fff6;    /* Aqua neon */
+  --text-color:#e0e0e0;         /* Light gray text */
+  --card-color:rgba(255,255,255,0.05);
 }
 
 body{
@@ -27,11 +27,11 @@ body::before{
   width:200%;
   height:200%;
   background:
-  radial-gradient(circle,var(--primary-color) 0%,transparent 20%),
-  radial-gradient(circle,var(--secondary-color) 0%,transparent 20%);
+    radial-gradient(circle,var(--primary-color) 0%,transparent 20%),
+    radial-gradient(circle,var(--secondary-color) 0%,transparent 20%);
   background-size:30% 30%;
-  opacity:0.08;
-  animation:bgMove 18s linear infinite;
+  opacity:0.07;
+  animation:bgMove 20s linear infinite;
   z-index:-1;
 }
 
@@ -40,7 +40,7 @@ body::before{
     transform:translate(0,0);
   }
   to{
-    transform:translate(-20%,-20%);
+    transform:translate(-25%,-25%);
   }
 }
 
@@ -53,10 +53,10 @@ header{
   padding:20px 8%;
   position:sticky;
   top:0;
-  background:rgba(0,0,0,0.7);
-  backdrop-filter:blur(10px);
+  background:rgba(10,15,26,0.8);
+  backdrop-filter:blur(12px);
   z-index:1000;
-  border-bottom:1px solid rgba(255,255,255,0.08);
+  border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
 .logo{
@@ -69,23 +69,23 @@ header{
 
 @keyframes glow{
   from{
-    text-shadow:0 0 10px var(--primary-color);
+    text-shadow:0 0 15px var(--primary-color), 0 0 30px var(--secondary-color);
   }
   to{
-    text-shadow:0 0 25px var(--secondary-color);
+    text-shadow:0 0 25px var(--secondary-color), 0 0 50px var(--primary-color);
   }
 }
 
 nav a{
   text-decoration:none;
-  color:white;
+  color:#e0e0e0;
   margin-left:25px;
   transition:0.3s;
   font-size:1rem;
 }
 
 nav a:hover{
-  color:var(--primary-color);
+  color:var(--secondary-color);
 }
 
 /* Hero Section */
@@ -111,11 +111,11 @@ nav a:hover{
 }
 
 .hero-text span{
-  color:var(--primary-color);
+  color:var(--secondary-color);
 }
 
 .hero-text p{
-  color:#cccccc;
+  color:#aaaaaa;
   line-height:1.8;
   margin-bottom:30px;
 }
@@ -125,21 +125,21 @@ nav a:hover{
   border:none;
   border-radius:50px;
   background:linear-gradient(
-  45deg,
-  var(--primary-color),
-  var(--secondary-color)
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
   );
-  color:black;
+  color:#0a0f1a;
   font-size:1rem;
   font-weight:bold;
   cursor:pointer;
   transition:0.4s;
-  box-shadow:0 0 20px rgba(0,255,136,0.4);
+  box-shadow:0 0 20px rgba(255,61,129,0.5), 0 0 20px rgba(0,255,246,0.5);
 }
 
 .btn:hover{
   transform:translateY(-5px) scale(1.05);
-  box-shadow:0 0 35px rgba(0,255,136,0.8);
+  box-shadow:0 0 35px rgba(255,61,129,0.8), 0 0 35px rgba(0,255,246,0.8);
 }
 
 /* Floating Product */
@@ -159,20 +159,20 @@ nav a:hover{
   height:320px;
   border-radius:50%;
   background:linear-gradient(
-  45deg,
-  var(--primary-color),
-  var(--secondary-color)
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
   );
   position:absolute;
-  box-shadow:0 0 50px rgba(0,255,136,0.4);
+  box-shadow:0 0 60px rgba(255,61,129,0.4), 0 0 60px rgba(0,255,246,0.4);
 }
 
 .card{
   width:260px;
   height:340px;
   background:var(--card-color);
-  border:1px solid rgba(255,255,255,0.08);
-  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
   border-radius:25px;
   display:flex;
   flex-direction:column;
@@ -197,7 +197,7 @@ nav a:hover{
 .price{
   font-size:1.6rem;
   font-weight:bold;
-  color:var(--primary-color);
+  color:var(--secondary-color);
 }
 
 /* Features */
@@ -210,8 +210,8 @@ nav a:hover{
 }
 
 .feature{
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.1);
   padding:30px;
   border-radius:20px;
   transition:0.5s;
@@ -226,7 +226,7 @@ nav a:hover{
 
 .feature:hover{
   transform:translateY(-10px);
-  box-shadow:0 0 25px rgba(0,255,136,0.3);
+  box-shadow:0 0 30px rgba(255,61,129,0.4), 0 0 30px rgba(0,255,246,0.4);
 }
 
 .feature h3{
@@ -235,7 +235,7 @@ nav a:hover{
 }
 
 .feature p{
-  color:#cccccc;
+  color:#bbbbbb;
   line-height:1.6;
 }
 
@@ -244,8 +244,8 @@ nav a:hover{
 footer{
   text-align:center;
   padding:30px;
-  border-top:1px solid rgba(255,255,255,0.08);
-  color:#999;
+  border-top:1px solid rgba(255,255,255,0.1);
+  color:#888;
   margin-top:40px;
 }
 
@@ -256,11 +256,11 @@ footer{
   top:20px;
   right:-400px;
   background:linear-gradient(
-  45deg,
-  var(--primary-color),
-  var(--secondary-color)
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
   );
-  color:black;
+  color:#0a0f1a;
   padding:15px 25px;
   border-radius:12px;
   font-weight:bold;
